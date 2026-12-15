@@ -4,13 +4,54 @@
   
     
     <entry>
-      <title>My New Post</title>
-      <link href="/2026/12/06/my-new-post/"/>
-      <url>/2026/12/06/my-new-post/</url>
+      <title>我的第一篇文章，我需要记录的是怎么书写Hexo文章</title>
+      <link href="/2026/12/16/my-new-post/"/>
+      <url>/2026/12/16/my-new-post/</url>
       
-        <content type="html"><![CDATA[]]></content>
+        <content type="html"><![CDATA[<p>我来查看 Matery 主题实际支持哪些文章头部字段，然后告诉你每个配置项的含义。</p><p>这些配置不用每次都手动填写。文章里的“标签、分类”等，都写在文章文件开头的 <code>--- ... ---</code> 区域，也就是 front-matter 中；<code>npx hexo new post &quot;标题&quot;</code> 自动生成的那三行就是最基本的配置。<strong>只有 <code>title</code> 和 <code>date</code> 是必需的，其他全部可选</strong>：不写就会使用默认效果，不会报错。</p><p>我查看了 Matery 主题源码，确认本站文章实际支持的字段如下：</p><h2 id="可用的文章配置字段"><a href="#可用的文章配置字段" class="headerlink" title="可用的文章配置字段"></a>可用的文章配置字段</h2><figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">---</span><br><span class="line">title: 我的第一篇文章</span><br><span class="line">date: 2026-12-16 10:00:00</span><br><span class="line">tags:</span><br><span class="line"><span class="bullet">  -</span> 电商</span><br><span class="line"><span class="bullet">  -</span> 千川</span><br><span class="line">categories:</span><br><span class="line"><span class="bullet">  -</span> 运营笔记</span><br><span class="line">summary: 一句话概括本文内容，显示在文章卡片和搜索结果里。</span><br><span class="line">img: /medias/featureimages/0.jpg</span><br><span class="line">top: true</span><br><span class="line">toc: true</span><br><span class="line">keywords: 千川, 投产比, 电商运营</span><br><span class="line"><span class="section">reprintPolicy: cc<span class="emphasis">_by</span></span></span><br><span class="line"><span class="emphasis"><span class="section">---</span></span></span><br><span class="line"><span class="emphasis"><span class="section"></span></span></span><br><span class="line"><span class="emphasis"><span class="section">正文写在这里……</span></span></span><br></pre></td></tr></table></figure><table><thead><tr><th>字段</th><th>必填</th><th>作用</th><th>本站当前效果</th></tr></thead><tbody><tr><td><code>title</code></td><td>是</td><td>文章标题</td><td>—</td></tr><tr><td><code>date</code></td><td>是（自动生成）</td><td>发布时间，决定文章排序和链接（<code>/年/月/日/拼音标题/</code>）</td><td>—</td></tr><tr><td><code>tags</code></td><td>否</td><td>标签列表，文章页显示彩色标签，并自动汇总到 <code>/tags/</code> 页</td><td>可用；不写会显示“无标签”</td></tr><tr><td><code>categories</code></td><td>否</td><td>分类列表，文章页右上角显示，并自动汇总到 <code>/categories/</code> 页</td><td>可用</td></tr><tr><td><code>img</code></td><td>否</td><td>文章顶部大图封面</td><td>不写则按标题自动从主题内置的 <code>featureImages</code> 中选一张</td></tr><tr><td><code>summary</code></td><td>否</td><td>摘要，用于文章卡片和搜索引擎描述</td><td>不写会自动截取正文前 120 字</td></tr><tr><td><code>keywords</code></td><td>否</td><td>这篇文章的 SEO 关键词</td><td>可选</td></tr><tr><td><code>toc</code></td><td>否</td><td>写 <code>false</code> 可关闭本文右侧目录</td><td>主题默认开启（取 h2/h3/h4 生成目录）</td></tr><tr><td><code>top</code></td><td>否</td><td>写 <code>true</code> 表示进首页“推荐文章”区</td><td>需要主题 <code>recommend.enable: true</code>（已是开启状态）</td></tr><tr><td><code>reprintPolicy</code></td><td>否</td><td>转载协议，可选 <code>cc_by</code> / <code>cc_by_nd</code> / <code>cc_by_sa</code> / <code>cc_by_nc</code> / <code>cc_by_nc_nd</code> / <code>cc_by_nc_sa</code> / <code>cc0</code> / <code>noreprint</code> / <code>pay</code></td><td>不写用主题默认 <code>cc_by</code></td></tr><tr><td><code>author</code></td><td>否</td><td>文章作者，用于转载声明</td><td>不写用站点作者“李光辉”</td></tr><tr><td><code>updated</code></td><td>否</td><td>更新日期</td><td>主题 <code>postInfo.update: false</code>，暂不显示</td></tr><tr><td><code>mathjax</code></td><td>否</td><td>写 <code>true</code> 启用数学公式</td><td>主题 <code>mathjax.enable: false</code>，现在写了也不生效</td></tr><tr><td><code>password</code></td><td>否</td><td>文章访问密码</td><td>主题 <code>verifyPassword.enable: false</code>，现在写了也不生效</td></tr></tbody></table><h2 id="两类配置要分清"><a href="#两类配置要分清" class="headerlink" title="两类配置要分清"></a>两类配置要分清</h2><ol><li><strong>单篇文章头部（front-matter）</strong>：只影响这一篇文章，字段就是上表这些，写在 <code>.md</code> 文件开头。</li><li><strong>站点/主题全局配置</strong>：如 <a href="file:///E:/Hexo-Blog/_config.yml">_config.yml</a>（站点名、部署地址）和 <a href="file:///E:/Hexo-Blog/themes/matery/_config.yml">themes/matery/_config.yml</a>（目录、转载模块、推荐位等开关）。这些是管全站的，写文章时不用动。</li></ol><h2 id="所以发布文章最简单做法仍然是"><a href="#所以发布文章最简单做法仍然是" class="headerlink" title="所以发布文章最简单做法仍然是"></a>所以发布文章最简单做法仍然是</h2><ol><li><code>npx hexo new post &quot;标题&quot;</code> 生成文件</li><li>打开 <code>source/_posts/标题.md</code>，把想要的字段照着上面的格式填上（标签、分类想填就填，不想填留空都行），写正文</li><li><code>npx hexo clean &amp;&amp; npx hexo generate &amp;&amp; npx hexo deploy</code> 发布上线</li><li><code>git add &quot;source/_posts/标题.md&quot; &amp;&amp; git commit -m &quot;新增文章：标题&quot; &amp;&amp; git push origin main</code> 推源码</li></ol><p>需要的话，你告诉我文章标题、标签、分类，我可以直接帮你把文章文件创建好，你只填正文。</p>]]></content>
       
       
+      <categories>
+          
+          <category> categories 这里是分类吗？ </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 个人博客 </tag>
+            
+            <tag> 第一篇文章 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>我的第一篇文章</title>
+      <link href="/2026/12/16/wo-de-ge-ren-bo-ke-kai-tong-liao/"/>
+      <url>/2026/12/16/wo-de-ge-ren-bo-ke-kai-tong-liao/</url>
+      
+        <content type="html"><![CDATA[<p>我先确认一下删除文章后部署器会不会把旧页面清掉，再给你修改和删除的完整步骤。</p><p>修改和删除的原理相同：<strong>改动 <code>source/_posts/</code> 里的 <code>.md</code> 源文件 → 重新生成部署上线 → 推一次 Git 存源码</strong>。两件事都要做，缺一样就会导致“网站变了但源码没存”或“源码变了但网站没变”。</p><h2 id="一、修改已发布文章"><a href="#一、修改已发布文章" class="headerlink" title="一、修改已发布文章"></a>一、修改已发布文章</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="string">&quot;E:/Hexo-Blog&quot;</span></span><br><span class="line">code <span class="string">&quot;source/_posts/文章文件名.md&quot;</span>     <span class="comment"># 或用记事本/其他编辑器打开修改</span></span><br></pre></td></tr></table></figure><p>改完正文或头部配置后：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 重新生成并发布上线</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate &amp;&amp; npx hexo deploy</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 源码推送到远程</span></span><br><span class="line">git add <span class="string">&quot;source/_posts/文章文件名.md&quot;</span></span><br><span class="line">git commit -m <span class="string">&quot;修改文章：文章标题&quot;</span></span><br><span class="line">git push origin main</span><br></pre></td></tr></table></figure><p>修改时要知道的几点（来自本站实际配置）：</p><ul><li>改 front-matter 里的 <code>title</code> 只变<strong>显示标题</strong>，文章链接不变；链接由<strong>文件名</strong>决定。</li><li>改 <code>date</code> 会同时改变文章排序和链接里的日期（本站链接格式是 <code>/年/月/日/文件名拼音/</code>）。</li><li>改 <code>tags</code>、<code>categories</code> 后，<code>/tags/</code>、<code>/categories/</code> 页面会自动跟着更新。</li><li>想先看效果：改完跑 <code>npx hexo server</code>，打开 <a href="http://localhost:4000/">http://localhost:4000</a> 预览，满意再执行上面两步。</li></ul><h2 id="二、删除已发布文章"><a href="#二、删除已发布文章" class="headerlink" title="二、删除已发布文章"></a>二、删除已发布文章</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> <span class="string">&quot;E:/Hexo-Blog&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 删除源文件并让 Git 记录删除</span></span><br><span class="line">git <span class="built_in">rm</span> <span class="string">&quot;source/_posts/文章文件名.md&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 重新生成并发布（旧文章的页面会被一起清掉）</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate &amp;&amp; npx hexo deploy</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 提交并推送源码</span></span><br><span class="line">git commit -m <span class="string">&quot;删除文章：文章标题&quot;</span></span><br><span class="line">git push origin main</span><br></pre></td></tr></table></figure><p>说明：</p><ul><li><strong><code>npx hexo clean</code> 这一步不能省</strong>：它会清掉缓存和旧的 <code>public/</code>，保证已删文章不会再生成出来。</li><li>本站部署插件每次部署都会把整个 <code>public/</code> 重新推送到 <code>xdmeng/xdmeng.github.io</code> 的 <code>master</code>，所以删掉的文章页面会从网站上消失。</li><li>如果你是直接在文件管理器里删了文件，没走 <code>git rm</code>，那第 3 步前改用 <code>git add &quot;source/_posts/文章文件名.md&quot;</code>（Git 会把删除动作暂存进去），再 <code>git commit</code>、<code>git push origin main</code> 即可。</li><li>当前 <code>source/_posts/</code> 里有两篇示例文章 <a href="file:///E:/Hexo-Blog/source/_posts/My-New-Post.md">My-New-Post.md</a> 和 <a href="file:///E:/Hexo-Blog/source/_posts/hello-world.md">hello-world.md</a>，如果想把它们删掉或改成正式文章，也可以照上面做。</li></ul><p>需要我直接帮你改或删某篇文章的话，告诉我文件名和要改什么即可。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 写作技巧 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> Git推送 </tag>
+            
+            <tag> 文章同步 </tag>
+            
+        </tags>
       
     </entry>
     
